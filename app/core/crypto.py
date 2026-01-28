@@ -1,4 +1,5 @@
 """Ed25519 cryptographic operations for agent authentication."""
+from __future__ import annotations
 
 from nacl.signing import SigningKey, VerifyKey
 from nacl.encoding import HexEncoder

@@ -1,6 +1,8 @@
 """Service layer for agent identity management."""
+from __future__ import annotations
 
 import json
+from typing import Optional
 from uuid import UUID
 
 from sqlalchemy import select
@@ -11,7 +13,7 @@ from app.core.crypto import generate_keypair
 from app.models.agent import Agent, AgentStatus
 
 
-async def register_agent(db: AsyncSession, name: str, owner: str, description: str | None, capabilities: list[str] | None) -> tuple[Agent, str]:
+async def register_agent(db: AsyncSession, name: str, owner: str, description: Optional[str], capabilities: Optional[list[str]]) -> tuple[Agent, str]:
     """Register a new agent, generating its keypair.
 
     Returns:
@@ -34,7 +36,7 @@ async def register_agent(db: AsyncSession, name: str, owner: str, description: s
     return agent, private_key
 
 
-async def get_agent(db: AsyncSession, agent_id: UUID) -> Agent | None:
+async def get_agent(db: AsyncSession, agent_id: UUID) -> Optional[Agent]:
     """Retrieve an agent by ID."""
     result = await db.execute(select(Agent).where(Agent.id == agent_id))
     return result.scalar_one_or_none()
@@ -46,7 +48,7 @@ async def get_agents_by_owner(db: AsyncSession, owner: str) -> list[Agent]:
     return list(result.scalars().all())
 
 
-async def update_agent_status(db: AsyncSession, agent_id: UUID, status: AgentStatus) -> Agent | None:
+async def update_agent_status(db: AsyncSession, agent_id: UUID, status: AgentStatus) -> Optional[Agent]:
     """Update an agent's status (active, suspended, revoked)."""
     agent = await get_agent(db, agent_id)
     if agent is None:
@@ -57,7 +59,7 @@ async def update_agent_status(db: AsyncSession, agent_id: UUID, status: AgentSta
     return agent
 
 
-async def update_trust_score(db: AsyncSession, agent_id: UUID, new_score: int) -> Agent | None:
+async def update_trust_score(db: AsyncSession, agent_id: UUID, new_score: int) -> Optional[Agent]:
     """Update an agent's trust score."""
     agent = await get_agent(db, agent_id)
     if agent is None:

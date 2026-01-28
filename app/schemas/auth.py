@@ -1,3 +1,6 @@
+from __future__ import annotations
+
+from typing import Optional
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -13,5 +16,5 @@ class SignedRequest(BaseModel):
 
 class AuthVerifyResponse(BaseModel):
     valid: bool
-    agent_id: UUID | None = None
+    agent_id: Optional[UUID] = None
     reason: str = ""

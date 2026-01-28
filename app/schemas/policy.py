@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import Optional
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -10,8 +13,8 @@ class PolicyRuleCreate(BaseModel):
     resource: str
     action: str
     effect: PolicyEffect
-    max_amount: int | None = None
-    rate_limit: int | None = None
+    max_amount: Optional[int] = None
+    rate_limit: Optional[int] = None
     requires_approval: bool = False
 
 
@@ -21,8 +24,8 @@ class PolicyRuleResponse(BaseModel):
     resource: str
     action: str
     effect: PolicyEffect
-    max_amount: int | None
-    rate_limit: int | None
+    max_amount: Optional[int]
+    rate_limit: Optional[int]
     requires_approval: bool
 
     model_config = {"from_attributes": True}
@@ -31,7 +34,7 @@ class PolicyRuleResponse(BaseModel):
 class PolicyCreate(BaseModel):
     agent_id: UUID
     name: str
-    description: str | None = None
+    description: Optional[str] = None
     rules: list[PolicyRuleCreate]
 
 
@@ -39,7 +42,7 @@ class PolicyResponse(BaseModel):
     id: UUID
     agent_id: UUID
     name: str
-    description: str | None
+    description: Optional[str]
     is_active: bool
     created_at: datetime
     rules: list[PolicyRuleResponse] = []
@@ -51,11 +54,11 @@ class PolicyCheckRequest(BaseModel):
     agent_id: UUID
     resource: str
     action: str
-    amount: int | None = None
+    amount: Optional[int] = None
 
 
 class PolicyCheckResponse(BaseModel):
     allowed: bool
     reason: str
     requires_approval: bool = False
-    matched_rule_id: UUID | None = None
+    matched_rule_id: Optional[UUID] = None

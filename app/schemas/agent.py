@@ -1,4 +1,7 @@
+from __future__ import annotations
+
 from datetime import datetime
+from typing import Optional
 from uuid import UUID
 
 from pydantic import BaseModel
@@ -9,17 +12,17 @@ from app.models.agent import AgentStatus
 class AgentCreate(BaseModel):
     name: str
     owner: str
-    description: str | None = None
-    capabilities: list[str] | None = None
+    description: Optional[str] = None
+    capabilities: Optional[list[str]] = None
 
 
 class AgentResponse(BaseModel):
     id: UUID
     name: str
     owner: str
-    description: str | None
+    description: Optional[str]
     public_key: str
-    capabilities: str | None
+    capabilities: Optional[str]
     status: AgentStatus
     trust_score: int
     created_at: datetime

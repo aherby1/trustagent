@@ -1,6 +1,8 @@
 """Service layer for audit logging."""
+from __future__ import annotations
 
 import json
+from typing import Optional
 from uuid import UUID
 
 from sqlalchemy import select
@@ -17,7 +19,7 @@ async def log_action(
     resource: str,
     decision: AuditDecision,
     risk_score: int = 0,
-    details: dict | None = None,
+    details: Optional[dict] = None,
 ) -> AuditLog:
     """Create an audit log entry."""
     entry = AuditLog(
@@ -37,9 +39,9 @@ async def log_action(
 
 async def query_logs(
     db: AsyncSession,
-    agent_id: UUID | None = None,
-    owner: str | None = None,
-    decision: AuditDecision | None = None,
+    agent_id: Optional[UUID] = None,
+    owner: Optional[str] = None,
+    decision: Optional[AuditDecision] = None,
     limit: int = 50,
     offset: int = 0,
 ) -> list[AuditLog]:

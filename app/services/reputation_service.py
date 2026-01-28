@@ -1,5 +1,7 @@
 """Service layer for reputation management."""
+from __future__ import annotations
 
+from typing import Optional
 from uuid import UUID
 
 from sqlalchemy import select
@@ -18,8 +20,8 @@ async def record_event(
     db: AsyncSession,
     agent_id: UUID,
     event_type: str,
-    reason: str | None = None,
-) -> ReputationEvent | None:
+    reason: Optional[str] = None,
+) -> Optional[ReputationEvent]:
     """Record a reputation event and update the agent's trust score.
 
     Returns None if the agent doesn't exist or event type is unknown.

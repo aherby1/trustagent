@@ -1,5 +1,7 @@
 """Audit log API endpoints."""
+from __future__ import annotations
 
+from typing import Optional
 from uuid import UUID
 
 from fastapi import APIRouter, Depends, Query
@@ -15,9 +17,9 @@ router = APIRouter(prefix="/audit", tags=["audit"])
 
 @router.get("/", response_model=list[AuditLogResponse])
 async def list_audit_logs(
-    agent_id: UUID | None = Query(None),
-    owner: str | None = Query(None),
-    decision: AuditDecision | None = Query(None),
+    agent_id: Optional[UUID] = Query(None),
+    owner: Optional[str] = Query(None),
+    decision: Optional[AuditDecision] = Query(None),
     limit: int = Query(50, le=200),
     offset: int = Query(0, ge=0),
     db: AsyncSession = Depends(get_db),

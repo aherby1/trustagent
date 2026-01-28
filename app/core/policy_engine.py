@@ -1,5 +1,7 @@
 """Policy engine: evaluates whether an agent action is permitted."""
+from __future__ import annotations
 
+from typing import Optional
 from uuid import UUID
 
 from sqlalchemy import select
@@ -9,7 +11,7 @@ from app.models.policy import Policy, PolicyRule, PolicyEffect
 
 
 class PolicyDecision:
-    def __init__(self, allowed: bool, reason: str, requires_approval: bool = False, matched_rule_id: UUID | None = None):
+    def __init__(self, allowed: bool, reason: str, requires_approval: bool = False, matched_rule_id: Optional[UUID] = None):
         self.allowed = allowed
         self.reason = reason
         self.requires_approval = requires_approval
@@ -21,7 +23,7 @@ async def evaluate_policy(
     agent_id: UUID,
     resource: str,
     action: str,
-    amount: int | None = None,
+    amount: Optional[int] = None,
 ) -> PolicyDecision:
     """Evaluate all active policies for an agent against a requested action.
 

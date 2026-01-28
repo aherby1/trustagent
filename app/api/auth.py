@@ -1,6 +1,8 @@
 """Signed request authentication API endpoints."""
+from __future__ import annotations
 
 from datetime import datetime, timezone, timedelta
+from typing import Set
 
 from fastapi import APIRouter, Depends, HTTPException
 from sqlalchemy.ext.asyncio import AsyncSession
@@ -17,7 +19,7 @@ from app.services.reputation_service import record_event
 router = APIRouter(prefix="/auth", tags=["auth"])
 
 # In-memory nonce store (use Redis in production)
-_used_nonces: set[str] = set()
+_used_nonces: Set[str] = set()
 
 
 @router.post("/verify", response_model=AuthVerifyResponse)

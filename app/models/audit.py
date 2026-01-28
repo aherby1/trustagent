@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import uuid
 from datetime import datetime, timezone
+from typing import Optional
 
 from sqlalchemy import String, Text, Integer, DateTime, Enum as SAEnum
 from sqlalchemy.dialects.postgresql import UUID
@@ -26,5 +29,5 @@ class AuditLog(Base):
     resource: Mapped[str] = mapped_column(String(255), nullable=False)
     decision: Mapped[AuditDecision] = mapped_column(SAEnum(AuditDecision), nullable=False)
     risk_score: Mapped[int] = mapped_column(Integer, default=0, nullable=False)
-    details: Mapped[str | None] = mapped_column(Text, nullable=True)  # JSON string with additional context
+    details: Mapped[Optional[str]] = mapped_column(Text, nullable=True)  # JSON string with additional context
     timestamp: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))

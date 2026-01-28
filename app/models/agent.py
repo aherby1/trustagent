@@ -1,5 +1,8 @@
+from __future__ import annotations
+
 import uuid
 from datetime import datetime, timezone
+from typing import Optional
 
 from sqlalchemy import String, Text, Integer, DateTime, Enum as SAEnum
 from sqlalchemy.dialects.postgresql import UUID
@@ -22,9 +25,9 @@ class Agent(Base):
     id: Mapped[uuid.UUID] = mapped_column(UUID(as_uuid=True), primary_key=True, default=uuid.uuid4)
     name: Mapped[str] = mapped_column(String(255), nullable=False)
     owner: Mapped[str] = mapped_column(String(255), nullable=False)
-    description: Mapped[str | None] = mapped_column(Text, nullable=True)
+    description: Mapped[Optional[str]] = mapped_column(Text, nullable=True)
     public_key: Mapped[str] = mapped_column(Text, nullable=False)
-    capabilities: Mapped[str | None] = mapped_column(Text, nullable=True)  # JSON string of declared capabilities
+    capabilities: Mapped[Optional[str]] = mapped_column(Text, nullable=True)  # JSON string of declared capabilities
     status: Mapped[AgentStatus] = mapped_column(SAEnum(AgentStatus), default=AgentStatus.active, nullable=False)
     trust_score: Mapped[int] = mapped_column(Integer, default=50, nullable=False)
     created_at: Mapped[datetime] = mapped_column(DateTime(timezone=True), default=lambda: datetime.now(timezone.utc))
