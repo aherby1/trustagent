@@ -57,6 +57,108 @@ pip install aiosqlite
 pytest tests/ -v
 ```
 
+## macOS Setup
+
+Step-by-step instructions for getting TrustAgent running on macOS.
+
+### 1. Install Homebrew (if not already installed)
+
+```bash
+/bin/bash -c "$(curl -fsSL https://raw.githubusercontent.com/Homebrew/install/HEAD/install.sh)"
+```
+
+### 2. Install Python 3.12+
+
+```bash
+brew install python@3.12
+```
+
+Verify the installation:
+
+```bash
+python3.12 --version
+```
+
+Alternatively, use [pyenv](https://github.com/pyenv/pyenv) for managing multiple Python versions:
+
+```bash
+brew install pyenv
+pyenv install 3.12
+pyenv local 3.12
+```
+
+### 3. Set up a virtual environment
+
+```bash
+python3.12 -m venv venv
+source venv/bin/activate
+```
+
+### 4. Install dependencies
+
+```bash
+pip install -r requirements.txt
+```
+
+On Apple Silicon (M1/M2/M3/M4), PyNaCl may build from source. If you see compilation errors, install Xcode command-line tools first:
+
+```bash
+xcode-select --install
+```
+
+### 5. Start PostgreSQL
+
+**Option A — Docker Desktop (recommended):**
+
+Install [Docker Desktop for Mac](https://www.docker.com/products/docker-desktop/), then:
+
+```bash
+docker-compose up -d db
+```
+
+**Option B — Homebrew PostgreSQL:**
+
+```bash
+brew install postgresql@16
+brew services start postgresql@16
+
+# Create the database and user
+createuser -s trustagent
+createdb -O trustagent trustagent
+```
+
+If using Homebrew Postgres, update your `.env` file or export the connection URL:
+
+```bash
+export DATABASE_URL="postgresql+asyncpg://trustagent@localhost:5432/trustagent"
+export DATABASE_URL_SYNC="postgresql://trustagent@localhost:5432/trustagent"
+```
+
+### 6. Run migrations and start the server
+
+```bash
+alembic upgrade head
+uvicorn app.main:app --reload
+```
+
+The API will be available at `http://localhost:8000`. Visit `http://localhost:8000/docs` for the interactive Swagger UI.
+
+### 7. Verify it works
+
+```bash
+curl http://localhost:8000/health
+```
+
+### Full-stack Docker alternative
+
+If you'd rather skip individual setup, run everything in Docker:
+
+```bash
+docker-compose up
+```
+
+This starts both PostgreSQL and the TrustAgent server. The API will be at `http://localhost:8000`.
+
 ## API Overview
 
 ```
